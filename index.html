@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diedro Image Manager | CDN para profesionales</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-images"></i> Diedro Image Manager</h1>
+            <p>Genera URLs CDN (jsDelivr) para tus imágenes alojadas en GitHub</p>
+        </header>
+
+        <div class="config-panel">
+            <h3><i class="fas fa-sliders-h"></i> Configuración del repositorio</h3>
+            <div class="form-row">
+                <div class="input-group">
+                    <label><i class="fab fa-github"></i> Usuario / Organización</label>
+                    <input type="text" id="repoOwner" placeholder="ej: DiedroApp" value="DiedroApp">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-code-branch"></i> Repositorio</label>
+                    <input type="text" id="repoName" placeholder="ej: diedro-web" value="diedro-web">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-code-branch"></i> Rama</label>
+                    <input type="text" id="repoBranch" placeholder="main" value="main">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-folder"></i> Carpeta de imágenes</label>
+                    <input type="text" id="imageFolder" placeholder="images" value="images">
+                </div>
+            </div>
+        </div>
+
+        <div class="upload-area">
+            <h3><i class="fas fa-upload"></i> Subir imágenes (vía GitHub)</h3>
+            <p>📌 Sube tus imágenes directamente a la carpeta <strong id="folderPathDisplay">images/</strong> de tu repositorio usando el botón "Add file" de GitHub o mediante <code>git push</code>.</p>
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i> 
+                Las imágenes aparecerán automáticamente aquí una vez que estén en el repositorio (puede tardar unos minutos).
+            </div>
+        </div>
+
+        <div class="generator-area">
+            <h3><i class="fas fa-link"></i> Generador rápido por nombre de archivo</h3>
+            <div class="form-row">
+                <div class="input-group expand">
+                    <label>Nombre del archivo (ej: juan-perez.jpg)</label>
+                    <input type="text" id="fileName" placeholder="ej: albanil1.jpg">
+                </div>
+                <button id="generateBtn" class="btn-primary"><i class="fas fa-magic"></i> Generar URL</button>
+            </div>
+            <div id="singleUrlResult" class="url-result" style="display: none;">
+                <div class="url-box">
+                    <code id="generatedUrl"></code>
+                    <button id="copySingleBtn" class="btn-copy"><i class="fas fa-copy"></i> Copiar</button>
+                </div>
+                <div class="preview-box">
+                    <img id="previewImage" alt="Vista previa" style="max-width: 100px; max-height: 100px;">
+                </div>
+            </div>
+        </div>
+
+        <div class="batch-area">
+            <h3><i class="fas fa-list-ul"></i> Lista de imágenes (subidas al repo)</h3>
+            <p>Si tienes muchas imágenes, pega aquí la lista de nombres (uno por línea) y genera todas las URLs.</p>
+            <textarea id="fileList" rows="5" placeholder="ejemplo:
+juan-perez.jpg
+maria-gomez.png
+carlos-lopez.webp"></textarea>
+            <button id="batchGenerateBtn" class="btn-secondary"><i class="fas fa-cogs"></i> Generar todas las URLs</button>
+            <div id="batchResults" style="margin-top: 1rem;"></div>
+        </div>
+
+        <footer>
+            <p>⚡ Las URLs generadas usan jsDelivr CDN → rápidas y sin límite de ancho de banda.<br>
+            📋 Copia las URLs y pégalas en tu hoja de cálculo de profesionales (campo <code>foto_perfil</code>).</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

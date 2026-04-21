@@ -1,0 +1,246 @@
+:root {
+    --navy: #1a202c;
+    --gold: #fbbf24;
+    --gold-dark: #d97706;
+    --gray-light: #f7fafc;
+    --gray: #e2e8f0;
+    --gray-dark: #4a5568;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 40px -12px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+header h1 i {
+    color: var(--gold);
+    margin-right: 0.5rem;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+.config-panel, .upload-area, .generator-area, .batch-area {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--gray);
+}
+
+h3 {
+    color: var(--navy);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.input-group {
+    flex: 1;
+    min-width: 180px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gray-dark);
+    margin-bottom: 0.3rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--gray);
+    border-radius: 0.8rem;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(251,191,36,0.2);
+}
+
+.input-group.expand {
+    flex: 3;
+}
+
+.btn-primary, .btn-secondary, .btn-copy {
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-primary:hover {
+    background: var(--gold-dark);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #2d3748;
+    transform: translateY(-2px);
+}
+
+.btn-copy {
+    background: var(--gray);
+    color: var(--navy);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+}
+
+.btn-copy:hover {
+    background: var(--gold);
+}
+
+.info-box {
+    background: #fef3c7;
+    border-left: 4px solid var(--gold);
+    padding: 0.8rem 1rem;
+    border-radius: 0.8rem;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+    color: #92400e;
+}
+
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--gray);
+    border-radius: 0.8rem;
+    font-family: monospace;
+    font-size: 0.85rem;
+    resize: vertical;
+}
+
+.url-result {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--gray-light);
+    border-radius: 1rem;
+}
+
+.url-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: white;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    border: 1px solid var(--gray);
+}
+
+.url-box code {
+    flex: 1;
+    font-size: 0.85rem;
+    word-break: break-all;
+    color: var(--navy);
+}
+
+.preview-box {
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+.preview-box img {
+    border-radius: 0.5rem;
+    border: 1px solid var(--gray);
+    padding: 0.2rem;
+    background: white;
+}
+
+.batch-results-item {
+    background: var(--gray-light);
+    padding: 0.8rem;
+    border-radius: 0.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.batch-results-item code {
+    font-size: 0.8rem;
+    background: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 1rem;
+    word-break: break-all;
+    flex: 1;
+}
+
+footer {
+    background: var(--navy);
+    color: #94a3b8;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+    .form-row {
+        flex-direction: column;
+    }
+    .url-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
